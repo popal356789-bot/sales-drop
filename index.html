@@ -422,6 +422,8 @@ document.addEventListener('click',function(event){
  if(pageLink){event.preventDefault();showPage(pageLink.dataset.page);return;}
  const category=event.target.closest('[data-category]');
  if(category){activeCategory=category.dataset.category;renderChips();renderProducts();return;}
+ const galleryButton=event.target.closest('[data-gallery-image]');
+ if(galleryButton){const gallery=document.getElementById('mGallery');const images=JSON.parse(gallery.dataset.images||'[]');const index=Number(galleryButton.dataset.galleryImage);if(images[index]){document.getElementById('mphoto').innerHTML=`<img src="${images[index]}" alt="Фото ${index+1}">`;gallery.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===index));}return;}
  const size=event.target.closest('[data-size]');
  if(size){selectProductSize(size.dataset.size,size);return;}
  if(event.target.closest('[data-action="add-cart"]')){addCurrentProduct();return;}
