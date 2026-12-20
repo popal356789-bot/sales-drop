@@ -381,7 +381,7 @@ function openProduct(id){
  document.getElementById('msizes').innerHTML=(p.sizes||[]).map(s=>`<button class="size-option" type="button" ${((p.sizeStock||{})[s]||0)<1?'disabled':''} data-size="${s}">${s} · ${((p.sizeStock||{})[s]||0)} шт.</button>`).join('');
  document.getElementById('mphoto').innerHTML=p.image?`<img src="${p.image}" alt="${escapeAdmin(p.name)}">`:'SD';
  const gallery=[...new Set([p.image,...(Array.isArray(p.images)?p.images:[])].filter(Boolean))];const galleryEl=document.getElementById('mGallery');galleryEl.hidden=gallery.length<2;galleryEl.innerHTML=gallery.length>1?gallery.map((url,i)=>`<button type="button" class="${i===0?'active':''}" data-gallery-image="${i}" aria-label="Фото ${i+1}"><img src="${url}" alt="Фото ${i+1}"></button>`).join(''):'';galleryEl.dataset.images=JSON.stringify(gallery);
- const measurementBlock=document.getElementById('measurementsBlock');measurementBlock.hidden=true;document.getElementById('measurementsText').textContent='';document.getElementById('measurementsTitle').textContent='ЗАМЕРЫ';document.getElementById('copyMeasurementsStatus').textContent='Выбери размер, чтобы увидеть замеры.';
+ const measurementBlock=document.getElementById('measurementsBlock');measurementBlock.hidden=true;measurementBlock.style.display='none';document.getElementById('measurementsText').textContent='';document.getElementById('measurementsTitle').textContent='ЗАМЕРЫ';document.getElementById('copyMeasurementsStatus').textContent='Выбери размер, чтобы увидеть замеры.';
  document.getElementById('addToCartBtn').disabled=false;
  document.getElementById('addToCartBtn').textContent='ДОБАВИТЬ ТОВАР';
  document.getElementById('orderBtn').classList.remove('visible');
@@ -394,7 +394,7 @@ async function copyMeasurements(){const value=document.getElementById('measureme
 document.getElementById('copyMeasurements').addEventListener('click',copyMeasurements);
 function selectProductSize(size,button){
  selectedSize=size;
- const measurements=normalizeMeasurements(currentProduct?.measurements);const value=measurements[size]||'';const block=document.getElementById('measurementsBlock');block.hidden=!value;document.getElementById('measurementsTitle').textContent='ЗАМЕРЫ · РАЗМЕР '+size;document.getElementById('measurementsText').textContent=value;document.getElementById('copyMeasurementsStatus').textContent=value?'':'Для этого размера замеры пока не добавлены.';
+ const measurements=normalizeMeasurements(currentProduct?.measurements);const value=String(measurements[size]||'').trim();const block=document.getElementById('measurementsBlock');block.hidden=!value;block.style.display=value?'block':'none';document.getElementById('measurementsTitle').textContent='ЗАМЕРЫ · РАЗМЕР '+size;document.getElementById('measurementsText').textContent=value;document.getElementById('copyMeasurementsStatus').textContent=value?'':'Для этого размера замеры пока не добавлены.';
  document.querySelectorAll('.size-option').forEach(el=>el.classList.remove('selected'));
  button.classList.add('selected');
  document.getElementById('cartStatus').textContent='Выбран размер '+size+'.';
