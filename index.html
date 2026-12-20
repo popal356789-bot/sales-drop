@@ -27,6 +27,7 @@ section{padding:30px 0 65px}.section-head{display:flex;align-items:end;justify-c
 .contact{display:grid;grid-template-columns:1.2fr 1fr;gap:25px}.contact-card{border:1px solid var(--line);background:#111;padding:30px;border-radius:6px}.contact-card h3{font:600 26px Oswald;margin:0 0 10px}.contact-card p{color:#aaa;font-size:13px;line-height:1.8}
 footer{border-top:1px solid var(--line);padding:30px 0;color:#888;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{font:600 22px Oswald;color:#ddd;letter-spacing:2px}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalbox{width:min(720px,100%);background:#141414;border:1px solid #b18b4c88;border-radius:7px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative}.modalphoto{min-height:330px;background:#201b12;display:grid;place-items:center;color:var(--gold);font:40px Oswald}.modalphoto img{width:100%;height:100%;max-height:460px;object-fit:contain}.photo-gallery{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#101010}.photo-gallery button{flex:0 0 64px;height:76px;padding:2px;border:1px solid #ffffff30;background:#222;border-radius:4px;overflow:hidden}.photo-gallery button.active{border-color:var(--gold)}.photo-gallery img{width:100%;height:100%;object-fit:cover}
+.featured-catalog-link{display:flex;justify-content:center;margin:26px 0 8px}.featured-catalog-link .btn{min-width:220px;text-align:center}
 .photo-download{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 10px 12px;background:#101010}.photo-download button{cursor:pointer}.photo-download button:disabled{opacity:.55;cursor:wait}
 .photo-download{width:100%;box-sizing:border-box}
 .photo-download button{width:100%;min-height:44px;font-size:12px}
@@ -277,7 +278,7 @@ footer { position:relative; clear:both; margin-top:64px; padding:34px 0 42px; }
 </div></div>
 <div class="trust"><div><b>Актуальный ассортимент</b><small>Одежда и обувь в одном месте</small></div><div><b>Размеры и наличие</b><small>Проверяй доступные позиции</small></div><div><b>На связи в Telegram</b><small>Поможем с выбором и заказом</small></div></div>
 </div>
-<section id="featured"><div class="section-head"><div><div class="kicker">SALES DROP SELECTION</div><h2>НАЛИЧИЕ</h2></div><p>Подборка товаров магазина</p></div><div class="grid" id="featuredGrid"></div></section>
+<section id="featured"><div class="section-head"><div><h2>НАЛИЧИЕ</h2></div><p>Подборка товаров магазина</p></div><div class="grid" id="featuredGrid"></div><div class="featured-catalog-link"><button class="btn btn-gold" type="button" data-page="catalog">ПЕРЕЙТИ В КАТАЛОГ</button></div></section>
 <div class="banner"><div><div class="kicker">STAY CONNECTED</div><h3>Больше новинок — в Telegram</h3><p>Следи за обновлениями ассортимента и новыми поступлениями.</p></div><a class="btn btn-gold" href="https://t.me/salesdrop" target="_blank">Перейти в канал ↗</a></div>
 </div>
 <div class="page" id="catalog">
