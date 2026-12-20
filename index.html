@@ -261,31 +261,12 @@ footer { position:relative; clear:both; margin-top:64px; padding:34px 0 42px; }
   .modalbody { padding: 18px; }
 }
 
-/* Личный кабинет участников SALES DROP */
-.member-open{border:1px solid #b88e43;color:var(--gold2);background:transparent;padding:10px 14px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.4px;cursor:pointer}
-.member-overlay{position:fixed;inset:0;z-index:110;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
-.member-overlay[hidden]{display:none}
-.member-panel{width:min(720px,100%);max-height:92vh;overflow:auto;background:#111;border:1px solid #b88e4355;border-radius:10px;padding:26px;position:relative}
-.member-panel h2{font:700 25px Oswald,sans-serif;letter-spacing:1px;margin:8px 0 18px}
-.member-panel input,.member-panel select{width:100%;padding:13px;margin:7px 0;background:#191919;border:1px solid #ffffff25;border-radius:5px;color:#fff}
-.member-panel input[type=file]{padding:10px}
-.member-panel button{cursor:pointer}
-.member-close{position:absolute;right:16px;top:10px;border:0;background:none;color:#fff;font-size:30px}
-.member-muted{color:#aaa;font-size:13px;line-height:1.6}
-.member-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.member-profile-card,.member-order-card,.member-admin-card{background:#191919;border:1px solid #ffffff18;border-radius:7px;padding:14px;margin:12px 0}
-.member-order-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.member-status{color:var(--gold2);font-weight:800;font-size:12px}
-.member-admin-card{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.member-admin-card img,.member-order-card img{max-width:110px;max-height:110px;object-fit:contain;border-radius:5px}
-.member-divider{border:0;border-top:1px solid #ffffff18;margin:22px 0}
-@media(max-width:700px){.member-panel{padding:20px 15px}.member-admin-card{grid-template-columns:1fr}.member-open{padding:9px 10px}.nav{gap:8px}.navlinks{gap:10px}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
 </head>
 <body>
 <header><div class="snow-layer" id="snowLayer" aria-hidden="true"></div><div class="wrap nav">
 <a class="logo" href="#" data-page="home">SALES <span>DROP</span></a>
-<nav class="navlinks"><a href="#" class="active" data-page="home">Главная</a><a href="#catalog" data-page="catalog">Каталог</a><a href="#" data-page="learn">Обучение</a><button type="button" class="admin-open" id="adminOpen">АДМИН</button><button type="button" class="member-open" id="memberOpen">ЛИЧНЫЙ КАБИНЕТ</button></nav>
+<nav class="navlinks"><a href="#" class="active" data-page="home">Главная</a><a href="#catalog" data-page="catalog">Каталог</a><a href="#" data-page="learn">Обучение</a><button type="button" class="admin-open" id="adminOpen">АДМИН</button></nav>
 <a class="tg" href="https://t.me/salesdrop" target="_blank">TELEGRAM ↗</a>
 </div></header>
 <main class="wrap">
@@ -350,20 +331,7 @@ footer { position:relative; clear:both; margin-top:64px; padding:34px 0 42px; }
 </div>
 </section></div></main>
 <footer><div class="wrap foot"><strong>SALES DROP</strong><span>ОДЕЖДА И ОБУВЬ · КЕМЕРОВО · ВОЛГОГРАД</span><span>© 2026 SALES DROP</span></div></footer>
-<div class="member-overlay" id="memberOverlay" hidden><div class="member-panel">
-<button class="member-close" id="memberClose" type="button" aria-label="Закрыть">×</button>
-<div class="kicker">SALES DROP · MEMBERS</div><h2>ЛИЧНЫЙ КАБИНЕТ</h2>
-<div id="memberAuth">
-<p class="member-muted">Создай аккаунт или войди, чтобы отправлять заказы и отслеживать их статус.</p>
-<form id="memberRegister"><h3>РЕГИСТРАЦИЯ</h3><input id="memberRegEmail" type="email" placeholder="Электронная почта" autocomplete="email" required><input id="memberRegPassword" type="password" placeholder="Пароль (от 6 символов)" minlength="6" autocomplete="new-password" required><input id="memberRegTag" placeholder="Telegram-тег, например @username" required><button class="btn btn-gold" type="submit">СОЗДАТЬ АККАУНТ</button></form>
-<hr class="member-divider"><form id="memberLogin"><h3>УЖЕ ЕСТЬ АККАУНТ?</h3><input id="memberLoginEmail" type="email" placeholder="Электронная почта" autocomplete="email" required><input id="memberLoginPassword" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn btn-outline" type="submit">ВОЙТИ</button></form>
-<p id="memberAuthStatus" class="member-muted" role="status" aria-live="polite"></p></div>
-<div id="memberDashboard" hidden>
-<div class="member-profile-card"><div class="member-muted">ТВОЙ ПРОФИЛЬ</div><strong id="memberEmail"></strong><label class="member-muted" for="memberTag">Telegram-тег (можно изменить)</label><input id="memberTag" placeholder="@username"><button class="btn btn-outline" id="memberSaveTag" type="button">СОХРАНИТЬ ТЕГ</button><p id="memberTelegramState" class="member-status">Telegram не привязан</p><p id="memberTelegramId" class="member-muted"></p><div class="member-actions"><button class="btn btn-gold" id="memberLinkTelegram" type="button">ПРИВЯЗАТЬ TELEGRAM</button><a class="btn btn-outline" id="memberTelegramLink" href="https://t.me/saleesdropbot" target="_blank" rel="noopener" hidden>ОТКРЫТЬ БОТА</a></div><p id="memberLinkStatus" class="member-muted">Для привязки нажми кнопку, затем открой бота по персональной ссылке и нажми Start.</p></div>
-<form id="memberOrderForm" class="member-profile-card"><h3>ДОБАВИТЬ ЗАКАЗ</h3><p class="member-muted">Загрузи фото QR-кода заказа. Поддерживаются JPG, PNG и WebP, до 10 МБ.</p><input id="memberQrFile" type="file" accept="image/jpeg,image/png,image/webp" required><button class="btn btn-gold" type="submit">ОТПРАВИТЬ ЗАКАЗ</button><p id="memberOrderStatus" class="member-muted" role="status"></p></form>
-<hr class="member-divider"><h3>МОИ ЗАКАЗЫ</h3><div id="memberOrders"><p class="member-muted">Загрузка…</p></div><button class="btn btn-outline" id="memberLogout" type="button">ВЫЙТИ ИЗ АККАУНТА</button>
-</div></div></div>
-<div class="admin-overlay" id="adminOverlay" hidden><div class="admin-panel"><button class="admin-close" id="adminClose" type="button">×</button><div class="kicker">SALES DROP · PRIVATE</div><h2>УПРАВЛЕНИЕ ТОВАРАМИ</h2><div id="adminLogin"><p class="admin-muted">Войди по почте и паролю администратора.</p><form id="adminLoginForm"><input id="adminEmail" type="email" placeholder="Почта" autocomplete="username" required><input id="adminPassword" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn btn-gold" type="submit">ВОЙТИ</button><p id="adminLoginStatus" class="admin-muted" role="status" aria-live="polite"></p></form></div><div id="adminDashboard" hidden><div class="admin-toolbar"><span id="adminStatus">Товары</span><button class="btn btn-outline" id="adminAdd" type="button">+ ДОБАВИТЬ ТОВАР</button><button class="btn btn-outline" id="adminLogout" type="button">ВЫЙТИ</button></div><div id="adminList"></div><section id="memberAdminPanel" class="member-profile-card"><div class="member-order-head"><h3>УЧАСТНИКИ И ЗАКАЗЫ</h3><button class="btn btn-outline" id="memberBotSetup" type="button">ПОДКЛЮЧИТЬ TELEGRAM-БОТА</button></div><p id="memberBotSetupStatus" class="member-muted"></p><div id="memberAdminList" class="member-muted">Загрузка участников…</div></section><form id="adminProductForm" hidden><h3 id="adminFormTitle">Товар</h3><input id="apName" placeholder="Название товара" required><input id="apCity" placeholder="Город"><div class="admin-two"><input id="apPrice" type="number" min="0" placeholder="Цена"><input id="apMrc" type="number" min="0" placeholder="МРЦ (необязательно)"></div><textarea id="apDescription" placeholder="Описание"></textarea><div class="admin-sizes"><label>S <input id="apS" type="number" min="0" value="0"></label><label>M <input id="apM" type="number" min="0" value="0"></label><label>L <input id="apL" type="number" min="0" value="0"></label><label>XL <input id="apXL" type="number" min="0" value="0"></label></div><label class="admin-file">Добавить фотографии к товару <input id="apImage" type="file" accept="image/*" multiple></label><div id="adminImageManager" class="admin-image-manager"><strong>ФОТОГРАФИИ ТОВАРА</strong><div id="adminImageGrid" class="admin-image-grid"></div><small>Нажми «СДЕЛАТЬ ПЕРВЫМ», чтобы выбрать главное фото. Кнопка × удаляет фото из товара.</small></div><div class="admin-measurements"><strong>ЗАМЕРЫ ПО РАЗМЕРАМ</strong><label>S<textarea id="apMeasureS" placeholder="Например: длина — 60 см, грудь — 57 см"></textarea></label><label>M<textarea id="apMeasureM" placeholder="Замеры размера M"></textarea></label><label>L<textarea id="apMeasureL" placeholder="Замеры размера L"></textarea></label><label>XL<textarea id="apMeasureXL" placeholder="Замеры размера XL"></textarea></label></div><div class="admin-form-actions"><button class="btn btn-gold" type="submit">СОХРАНИТЬ</button><button class="btn btn-outline" id="adminCancel" type="button">ОТМЕНА</button></div><div id="adminFormStatus" class="admin-muted"></div></form></div></div></div>
+<div class="admin-overlay" id="adminOverlay" hidden><div class="admin-panel"><button class="admin-close" id="adminClose" type="button">×</button><div class="kicker">SALES DROP · PRIVATE</div><h2>УПРАВЛЕНИЕ ТОВАРАМИ</h2><div id="adminLogin"><p class="admin-muted">Войди по почте и паролю администратора.</p><form id="adminLoginForm"><input id="adminEmail" type="email" placeholder="Почта" autocomplete="username" required><input id="adminPassword" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn btn-gold" type="submit">ВОЙТИ</button><p id="adminLoginStatus" class="admin-muted" role="status" aria-live="polite"></p></form></div><div id="adminDashboard" hidden><div class="admin-toolbar"><span id="adminStatus">Товары</span><button class="btn btn-outline" id="adminAdd" type="button">+ ДОБАВИТЬ ТОВАР</button><button class="btn btn-outline" id="adminLogout" type="button">ВЫЙТИ</button></div><div id="adminList"></div></section><form id="adminProductForm" hidden><h3 id="adminFormTitle">Товар</h3><input id="apName" placeholder="Название товара" required><input id="apCity" placeholder="Город"><div class="admin-two"><input id="apPrice" type="number" min="0" placeholder="Цена"><input id="apMrc" type="number" min="0" placeholder="МРЦ (необязательно)"></div><textarea id="apDescription" placeholder="Описание"></textarea><div class="admin-sizes"><label>S <input id="apS" type="number" min="0" value="0"></label><label>M <input id="apM" type="number" min="0" value="0"></label><label>L <input id="apL" type="number" min="0" value="0"></label><label>XL <input id="apXL" type="number" min="0" value="0"></label></div><label class="admin-file">Добавить фотографии к товару <input id="apImage" type="file" accept="image/*" multiple></label><div id="adminImageManager" class="admin-image-manager"><strong>ФОТОГРАФИИ ТОВАРА</strong><div id="adminImageGrid" class="admin-image-grid"></div><small>Нажми «СДЕЛАТЬ ПЕРВЫМ», чтобы выбрать главное фото. Кнопка × удаляет фото из товара.</small></div><div class="admin-measurements"><strong>ЗАМЕРЫ ПО РАЗМЕРАМ</strong><label>S<textarea id="apMeasureS" placeholder="Например: длина — 60 см, грудь — 57 см"></textarea></label><label>M<textarea id="apMeasureM" placeholder="Замеры размера M"></textarea></label><label>L<textarea id="apMeasureL" placeholder="Замеры размера L"></textarea></label><label>XL<textarea id="apMeasureXL" placeholder="Замеры размера XL"></textarea></label></div><div class="admin-form-actions"><button class="btn btn-gold" type="submit">СОХРАНИТЬ</button><button class="btn btn-outline" id="adminCancel" type="button">ОТМЕНА</button></div><div id="adminFormStatus" class="admin-muted"></div></form></div></div></div>
 <div class="modal" id="modal"><div class="modalbox"><button class="close" type="button" data-action="close-modal">×</button><div><div class="modalphoto" id="mphoto">SD</div><div class="photo-gallery" id="mGallery" hidden></div><div class="photo-download"><button class="copy-measurements" id="downloadAllPhotos" type="button" hidden>СОХРАНИТЬ ФОТО В ГАЛЕРЕЮ</button><span id="downloadPhotosStatus" class="copy-status" aria-live="polite"></span></div></div><div class="modalbody"><div class="kicker">SALES DROP</div><h2 id="mname"></h2><div class="price" id="mprice"></div><div class="mrc-card" id="mmrc"></div><p id="mdesc"></p><div class="sizes" id="msizes"></div><div class="measurements" id="measurementsBlock" hidden><h3 id="measurementsTitle">ЗАМЕРЫ</h3><pre id="measurementsText"></pre><button class="copy-measurements" id="copyMeasurements" type="button">СКОПИРОВАТЬ ЗАМЕРЫ</button><span class="copy-status" id="copyMeasurementsStatus" aria-live="polite"></span></div><div class="qty" id="mqty"></div><div class="cart-actions"><button class="btn btn-gold" type="button" id="addToCartBtn" data-action="add-cart">ДОБАВИТЬ ТОВАР</button><a class="btn btn-gold order-btn" id="orderBtn" href="#" target="_blank" rel="noopener">ЗАКАЗАТЬ В TELEGRAM ↗</a><div class="cart-status" id="cartStatus"></div></div><div class="notice">Выбери размер и добавь товар. Заказ откроется в личных сообщениях Telegram.</div></div></div></div>
 <script>
 // Каталог подготовлен для подключения реального экспорта Google Sheets.
@@ -595,7 +563,7 @@ function rowToProduct(row){const local=localProducts.find(p=>p.id===row.slug)||{
 async function loadRemoteProducts(){try{const {data,error}=await sdClient.from('products').select('*').order('id');if(error)throw error;if(data&&data.length){products.splice(0,products.length,...data.map(rowToProduct));renderChips();renderProducts();document.getElementById('featuredGrid').innerHTML=products.slice(0,4).map(productCard).join('');}}catch(e){console.warn('Supabase catalog load:',e.message);}}
 loadRemoteProducts();
 const adminOverlay=document.getElementById('adminOverlay');
-async function showAdmin(){adminOverlay.hidden=false;document.getElementById('adminLoginStatus').textContent='';try{if(!await ensureSupabase())return;const {data,error}=await sdClient.auth.getSession();if(error)throw error;if(data?.session){document.getElementById('adminLogin').hidden=true;document.getElementById('adminDashboard').hidden=false;renderAdminList();sdRenderAdminMembers();}}catch(err){document.getElementById('adminLoginStatus').textContent='Ошибка подключения: '+(err.message||'не удалось проверить сессию');}}
+async function showAdmin(){adminOverlay.hidden=false;document.getElementById('adminLoginStatus').textContent='';try{if(!await ensureSupabase())return;const {data,error}=await sdClient.auth.getSession();if(error)throw error;if(data?.session){document.getElementById('adminLogin').hidden=true;document.getElementById('adminDashboard').hidden=false;renderAdminList();}}catch(err){document.getElementById('adminLoginStatus').textContent='Ошибка подключения: '+(err.message||'не удалось проверить сессию');}}
 function hideAdmin(){adminOverlay.hidden=true;}
 document.getElementById('adminOpen').addEventListener('click',showAdmin);
 document.getElementById('adminClose').addEventListener('click',hideAdmin);
@@ -606,7 +574,7 @@ function escapeAdmin(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;'
 function renderAdminImages(){const grid=document.getElementById("adminImageGrid");if(!grid)return;grid.innerHTML=adminImageList.map((url,i)=>`<div class="admin-image-card ${i===0?"is-primary":""}"><img src="${escapeAdmin(url)}" alt="Фото ${i+1}" loading="lazy"><div class="admin-image-actions"><button class="btn btn-outline" type="button" data-image-primary="${i}" ${i===0?"disabled":""}>${i===0?"ГЛАВНОЕ ФОТО":"СДЕЛАТЬ ПЕРВЫМ"}</button></div>${i===0?'<div class="admin-image-primary-label">ОСНОВНОЕ ФОТО</div>':""}<button class="admin-image-remove" type="button" data-image-remove="${i}" aria-label="Удалить фото">×</button></div>`).join("")||'<p class="admin-muted">У товара пока нет фотографий.</p>';}
 function openAdminForm(p=null){adminEditingSlug=p?.id||null;adminImageList=[...new Set([...(p?.images||[]),p?.image].filter(url=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://"))))];adminRemovedImages=[];document.getElementById('adminProductForm').hidden=false;document.getElementById('adminList').hidden=true;document.getElementById('adminFormTitle').textContent=p?'ИЗМЕНИТЬ ТОВАР':'НОВЫЙ ТОВАР';document.getElementById('apName').value=p?.name||'';document.getElementById('apCity').value=p?.city||'';document.getElementById('apPrice').value=p?.price??'';document.getElementById('apMrc').value=p?.mrc??'';document.getElementById('apDescription').value=p?.description||'';const measurements=normalizeMeasurements(p?.measurements);document.getElementById('apMeasureS').value=measurements.S||'';document.getElementById('apMeasureM').value=measurements.M||'';document.getElementById('apMeasureL').value=measurements.L||'';document.getElementById('apMeasureXL').value=measurements.XL||'';document.getElementById('apS').value=p?.sizeStock?.S||0;document.getElementById('apM').value=p?.sizeStock?.M||0;document.getElementById('apL').value=p?.sizeStock?.L||0;document.getElementById('apXL').value=p?.sizeStock?.XL||0;document.getElementById('apImage').value='';renderAdminImages();adminMessage('');}
 function closeAdminForm(){document.getElementById('adminProductForm').hidden=true;document.getElementById('adminList').hidden=false;adminEditingSlug=null;}
-document.getElementById('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter||e.currentTarget.querySelector('button[type=submit]');const status=document.getElementById('adminLoginStatus');if(btn){btn.disabled=true;btn.textContent='ПРОВЕРКА…';}status.textContent='Подключаюсь к серверу…';try{if(!await ensureSupabase())throw new Error('Не загрузилась библиотека авторизации. Обнови страницу или проверь подключение к интернету.');const {data,error}=await sdClient.auth.signInWithPassword({email:document.getElementById('adminEmail').value.trim(),password:document.getElementById('adminPassword').value});if(error)throw error;if(!data?.session)throw new Error('Сервер не вернул активную сессию.');status.textContent='Вход выполнен';document.getElementById('adminLogin').hidden=true;document.getElementById('adminDashboard').hidden=false;await loadRemoteProducts();renderAdminList();sdRenderAdminMembers();}catch(err){status.textContent='Не удалось войти: '+(err.message||'неизвестная ошибка');}finally{if(btn){btn.disabled=false;btn.textContent='ВОЙТИ';}}});
+document.getElementById('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter||e.currentTarget.querySelector('button[type=submit]');const status=document.getElementById('adminLoginStatus');if(btn){btn.disabled=true;btn.textContent='ПРОВЕРКА…';}status.textContent='Подключаюсь к серверу…';try{if(!await ensureSupabase())throw new Error('Не загрузилась библиотека авторизации. Обнови страницу или проверь подключение к интернету.');const {data,error}=await sdClient.auth.signInWithPassword({email:document.getElementById('adminEmail').value.trim(),password:document.getElementById('adminPassword').value});if(error)throw error;if(!data?.session)throw new Error('Сервер не вернул активную сессию.');status.textContent='Вход выполнен';document.getElementById('adminLogin').hidden=true;document.getElementById('adminDashboard').hidden=false;await loadRemoteProducts();renderAdminList();}catch(err){status.textContent='Не удалось войти: '+(err.message||'неизвестная ошибка');}finally{if(btn){btn.disabled=false;btn.textContent='ВОЙТИ';}}});
 document.getElementById('adminAdd').addEventListener('click',()=>openAdminForm());
 document.getElementById('adminCancel').addEventListener('click',closeAdminForm);
 document.getElementById("adminImageGrid").addEventListener("click",e=>{const remove=e.target.closest("[data-image-remove]");const primary=e.target.closest("[data-image-primary]");if(remove){const i=Number(remove.dataset.imageRemove);const url=adminImageList[i];if(url)adminRemovedImages.push(url);adminImageList.splice(i,1);renderAdminImages();}else if(primary){const i=Number(primary.dataset.imagePrimary);if(i>0&&i<adminImageList.length){const [url]=adminImageList.splice(i,1);adminImageList.unshift(url);renderAdminImages();}}});
@@ -616,145 +584,4 @@ let result;if(adminEditingSlug)result=await sdClient.from('products').update(pay
 document.getElementById('adminLogout').addEventListener('click',async()=>{await sdClient.auth.signOut();document.getElementById('adminDashboard').hidden=true;document.getElementById('adminLogin').hidden=false;});
 
 
-/* Личный кабинет, привязка Telegram по неизменяемому Telegram ID и заказы */
-const memberOverlay=document.getElementById("memberOverlay");
-let sdMemberUser=null;
-function sdMemberMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message;}
-function sdMemberOpen(){memberOverlay.hidden=false;sdMemberMessage("memberAuthStatus","");sdClient.auth.getSession().then(({data,error})=>{if(error)throw error;sdMemberUser=data.session?.user||null;sdMemberShowState();}).catch(e=>sdMemberMessage("memberAuthStatus",e.message));}
-function sdMemberShowState(){document.getElementById("memberAuth").hidden=!!sdMemberUser;document.getElementById("memberDashboard").hidden=!sdMemberUser;if(sdMemberUser)sdMemberLoad();}
-async function sdMemberLoad(){
- const {data:profile,error}=await sdClient.from("member_profiles").select("*").eq("user_id",sdMemberUser.id).single();
- if(error){sdMemberMessage("memberOrderStatus","Не удалось загрузить профиль: "+error.message);return;}
- document.getElementById("memberEmail").textContent=profile.email||sdMemberUser.email||"";
- document.getElementById("memberTag").value=profile.telegram_tag||"";
- const linked=!!profile.telegram_user_id;
- document.getElementById("memberTelegramState").textContent=linked?"✓ TELEGRAM ПРИВЯЗАН":"TELEGRAM НЕ ПРИВЯЗАН";
- document.getElementById("memberTelegramId").textContent=linked?"Постоянный Telegram ID: "+profile.telegram_user_id+(profile.telegram_username?" · @"+profile.telegram_username:""):"После привязки здесь появится постоянный Telegram ID.";
- document.getElementById("memberLinkTelegram").hidden=linked;
- document.getElementById("memberTelegramLink").hidden=true;
- sdMemberMessage("memberLinkStatus",linked?"Смена @username не повлияет на привязку — мы узнаём тебя по Telegram ID.":"Нажми «ПРИВЯЗАТЬ TELEGRAM», затем открой бота и нажми Start.");
- await sdMemberLoadOrders();
-}
-async function sdMemberLoadOrders(){
- const box=document.getElementById("memberOrders");
- const {data,error}=await sdClient.from("member_orders").select("id,status,admin_note,created_at,qr_image_path").eq("user_id",sdMemberUser.id).order("created_at",{ascending:false});
- if(error){box.textContent="Не удалось загрузить заказы: "+error.message;return;}
- if(!data?.length){box.innerHTML='<p class="member-muted">Пока заказов нет.</p>';return;}
- box.innerHTML="";
- for(const order of data){
-  const {data:signed}=await sdClient.storage.from("order-qr").createSignedUrl(order.qr_image_path,3600);
-  const card=document.createElement("article");card.className="member-order-card";
-  const date=new Date(order.created_at).toLocaleString("ru-RU");
-  card.innerHTML='<div class="member-order-head"><strong>Заказ · '+date+'</strong><span class="member-status"></span></div><p class="member-muted"></p>';
-  card.querySelector(".member-status").textContent=order.status;
-  card.querySelector("p").textContent=order.admin_note||"";
-  if(signed?.signedUrl){const a=document.createElement("a");a.href=signed.signedUrl;a.target="_blank";a.rel="noopener";a.textContent="Открыть QR-код";card.appendChild(a);}
-  box.appendChild(card);
- }
-}
-document.getElementById("memberOpen").addEventListener("click",sdMemberOpen);
-document.getElementById("memberClose").addEventListener("click",()=>memberOverlay.hidden=true);
-memberOverlay.addEventListener("click",e=>{if(e.target===memberOverlay)memberOverlay.hidden=true;});
-document.getElementById("memberRegister").addEventListener("submit",async e=>{
- e.preventDefault();const btn=e.submitter;btn.disabled=true;sdMemberMessage("memberAuthStatus","Создаю аккаунт…");
- try{
-  const email=document.getElementById("memberRegEmail").value.trim();
-  const password=document.getElementById("memberRegPassword").value;
-  const tag=document.getElementById("memberRegTag").value.trim().replace(/^@/,"");
-  const {data,error}=await sdClient.auth.signUp({email,password,options:{data:{telegram_tag:tag}}});
-  if(error)throw error;
-  if(data.session){
-   sdMemberUser=data.user;
-   const {error:profileError}=await sdClient.from("member_profiles").update({telegram_tag:tag}).eq("user_id",sdMemberUser.id);
-   if(profileError)throw profileError;
-   sdMemberShowState();
-  }else{
-   sdMemberMessage("memberAuthStatus","Аккаунт создан. Проверь почту и подтверди адрес, затем войди через форму ниже.");
-   document.getElementById("memberLoginEmail").value=email;
-  }
- }catch(err){sdMemberMessage("memberAuthStatus","Ошибка регистрации: "+err.message);}
- finally{btn.disabled=false;}
-});
-document.getElementById("memberLogin").addEventListener("submit",async e=>{
- e.preventDefault();const btn=e.submitter;btn.disabled=true;sdMemberMessage("memberAuthStatus","Выполняю вход…");
- try{const {data,error}=await sdClient.auth.signInWithPassword({email:document.getElementById("memberLoginEmail").value.trim(),password:document.getElementById("memberLoginPassword").value});if(error)throw error;sdMemberUser=data.user;sdMemberShowState();}
- catch(err){sdMemberMessage("memberAuthStatus","Не удалось войти: "+err.message);}
- finally{btn.disabled=false;}
-});
-document.getElementById("memberSaveTag").addEventListener("click",async()=>{
- const tag=document.getElementById("memberTag").value.trim().replace(/^@/,"");
- const {error}=await sdClient.from("member_profiles").update({telegram_tag:tag}).eq("user_id",sdMemberUser.id);
- sdMemberMessage("memberLinkStatus",error?"Не удалось сохранить тег: "+error.message:"Telegram-тег сохранён. Постоянный ID не меняется.");
-});
-document.getElementById("memberLinkTelegram").addEventListener("click",async e=>{
- const btn=e.currentTarget;btn.disabled=true;sdMemberMessage("memberLinkStatus","Создаю персональную ссылку…");
- try{
-  const {data,error}=await sdClient.functions.invoke("telegram-link",{body:{action:"create-link"}});
-  if(error)throw error;
-  const link=document.getElementById("memberTelegramLink");link.href=data.url;link.hidden=false;
-  sdMemberMessage("memberLinkStatus","Ссылка готова и действует 15 минут. Открой бота и нажми Start. Не пересылай эту ссылку другим людям.");
- }catch(err){sdMemberMessage("memberLinkStatus","Не удалось создать ссылку: "+(err.message||"ошибка"));}
- finally{btn.disabled=false;}
-});
-document.getElementById("memberOrderForm").addEventListener("submit",async e=>{
- e.preventDefault();const btn=e.submitter;const file=document.getElementById("memberQrFile").files[0];btn.disabled=true;sdMemberMessage("memberOrderStatus","Загружаю QR-код…");
- let path=null;
- try{
-  if(!file)throw new Error("Выбери фото QR-кода.");
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Поддерживаются JPG, PNG и WebP.");
-  if(file.size>10*1024*1024)throw new Error("Размер файла должен быть до 10 МБ.");
-  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-  path=sdMemberUser.id+"/"+crypto.randomUUID()+"."+ext;
-  const {error:uploadError}=await sdClient.storage.from("order-qr").upload(path,file,{contentType:file.type,upsert:false});
-  if(uploadError)throw uploadError;
-  const {error:insertError}=await sdClient.from("member_orders").insert({user_id:sdMemberUser.id,qr_image_path:path});
-  if(insertError)throw insertError;
-  document.getElementById("memberQrFile").value="";
-  sdMemberMessage("memberOrderStatus","Заказ отправлен. Статус: «На проверке».");
-  await sdMemberLoadOrders();
- }catch(err){if(path)await sdClient.storage.from("order-qr").remove([path]);sdMemberMessage("memberOrderStatus","Не удалось отправить заказ: "+err.message);}
- finally{btn.disabled=false;}
-});
-document.getElementById("memberLogout").addEventListener("click",async()=>{await sdClient.auth.signOut();sdMemberUser=null;sdMemberShowState();sdMemberMessage("memberAuthStatus","Ты вышел из аккаунта.");});
-async function sdRenderAdminMembers(){
- const box=document.getElementById("memberAdminList");if(!box||!sdClient)return;
- box.textContent="Загружаю участников и заказы…";
- const [{data:members,error:membersError},{data:orders,error:ordersError}]=await Promise.all([
-  sdClient.from("member_profiles").select("*").order("created_at",{ascending:false}),
-  sdClient.from("member_orders").select("*").order("created_at",{ascending:false})
- ]);
- if(membersError||ordersError){box.textContent="Не удалось загрузить данные: "+(membersError||ordersError).message;return;}
- if(!members?.length){box.textContent="Пока никто не зарегистрировался.";return;}
- box.innerHTML="";
- for(const member of members){
-  const card=document.createElement("div");card.className="member-admin-card";
-  const info=document.createElement("div");
-  const title=document.createElement("strong");title.textContent=member.email||member.user_id;info.appendChild(title);
-  const tag=document.createElement("p");tag.className="member-muted";tag.textContent="Telegram: "+(member.telegram_username?"@"+member.telegram_username:"не привязан")+" · тег при регистрации: "+(member.telegram_tag?"@"+member.telegram_tag:"—");info.appendChild(tag);
-  const id=document.createElement("p");id.className="member-muted";id.textContent="Telegram ID: "+(member.telegram_user_id||"не привязан");info.appendChild(id);
-  const userOrders=(orders||[]).filter(o=>o.user_id===member.user_id);
-  const orderBox=document.createElement("div");orderBox.innerHTML="<strong>Заказы: "+userOrders.length+"</strong>";
-  for(const order of userOrders){
-   const line=document.createElement("div");line.className="member-order-card";
-   const date=document.createElement("p");date.className="member-muted";date.textContent=new Date(order.created_at).toLocaleString("ru-RU");line.appendChild(date);
-   const select=document.createElement("select");
-   ["На проверке","Принят","Выполнен","Отклонён"].forEach(status=>{const option=document.createElement("option");option.value=status;option.textContent=status;option.selected=order.status===status;select.appendChild(option);});
-   select.addEventListener("change",async()=>{select.disabled=true;const {error}=await sdClient.from("member_orders").update({status:select.value,updated_at:new Date().toISOString()}).eq("id",order.id);select.disabled=false;if(error){alert("Не удалось изменить статус: "+error.message);select.value=order.status;}else{order.status=select.value;}});
-   line.appendChild(select);
-   const {data:signed}=await sdClient.storage.from("order-qr").createSignedUrl(order.qr_image_path,3600);
-   if(signed?.signedUrl){const a=document.createElement("a");a.href=signed.signedUrl;a.target="_blank";a.rel="noopener";a.textContent="Открыть QR";line.appendChild(a);}
-   if(order.admin_note){const note=document.createElement("p");note.className="member-muted";note.textContent="Комментарий: "+order.admin_note;line.appendChild(note);}
-   orderBox.appendChild(line);
-  }
-  card.append(info,orderBox);box.appendChild(card);
- }
-}
-
-
-document.getElementById("memberBotSetup").addEventListener("click",async e=>{
- const btn=e.currentTarget;btn.disabled=true;sdMemberMessage("memberBotSetupStatus","Подключаю webhook Telegram…");
- try{const {data,error}=await sdClient.functions.invoke("telegram-link",{body:{action:"setup-webhook"}});if(error)throw error;if(data?.error)throw new Error(data.error);sdMemberMessage("memberBotSetupStatus","Webhook подключён. Бот @saleesdropbot теперь принимает привязки.");}
- catch(err){let detail=err.message||"ошибка";try{if(err.context){const body=await err.context.clone().json();if(body?.error)detail=body.error;}}catch(_){try{const raw=await err.context.clone().text();if(raw)detail=raw.slice(0,400);}catch(__){}}sdMemberMessage("memberBotSetupStatus","Не удалось подключить: "+detail);}
- finally{btn.disabled=false;}
-});
 </script></body></html>
