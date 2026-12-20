@@ -754,7 +754,7 @@ async function sdRenderAdminMembers(){
 document.getElementById("memberBotSetup").addEventListener("click",async e=>{
  const btn=e.currentTarget;btn.disabled=true;sdMemberMessage("memberBotSetupStatus","Подключаю webhook Telegram…");
  try{const {data,error}=await sdClient.functions.invoke("telegram-link",{body:{action:"setup-webhook"}});if(error)throw error;if(data?.error)throw new Error(data.error);sdMemberMessage("memberBotSetupStatus","Webhook подключён. Бот @saleesdropbot теперь принимает привязки.");}
- catch(err){sdMemberMessage("memberBotSetupStatus","Не удалось подключить: "+(err.message||"ошибка"));}
+ catch(err){let detail=err.message||"ошибка";try{if(err.context){const body=await err.context.clone().json();if(body?.error)detail=body.error;}}catch(_){try{const raw=await err.context.clone().text();if(raw)detail=raw.slice(0,400);}catch(__){}}sdMemberMessage("memberBotSetupStatus","Не удалось подключить: "+detail);}
  finally{btn.disabled=false;}
 });
 </script></body></html>
